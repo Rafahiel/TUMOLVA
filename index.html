@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172554" />
+  <title>My Learning Portfolio</title>
+  <style>
+    :root {
+      --navy: #172554; --blue: #3157a4; --sky: #eaf1ff; --ink: #172033;
+      --muted: #69758a; --line: #e4e9f2; --paper: #ffffff; --bg: #f5f7fb;
+      --gold: #e8b85b; --green: #16845b; --danger: #b93838;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    button, input { font: inherit; }
+    .hero { background: linear-gradient(125deg, #172554, #274b8c 68%, #4777b9); color: white; padding: 38px 22px 82px; }
+    .hero-inner, main { width: min(1080px, 100% - 36px); margin: auto; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:38px; }
+    .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; opacity:.85; }
+    .hero h1 { font-family: Georgia, serif; font-weight:500; font-size:clamp(36px, 6vw, 60px); line-height:1.02; margin:0 0 12px; }
+    .hero p { color:#dce7ff; max-width:560px; margin:0; line-height:1.65; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:0; border-radius:10px; padding:10px 15px; cursor:pointer; font-weight:700; transition:.15s; }
+    .btn:hover { transform:translateY(-1px); filter:brightness(.97); }
+    .btn-light { background:white; color:var(--navy); }
+    .btn-outline { background:transparent; border:1px solid #ffffff70; color:white; }
+    main { margin-top:-48px; padding-bottom:60px; }
+    .profile-card { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:0 12px 34px #1b2d5010; }
+    .profile-head { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; }
+    .eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:800; }
+    h2 { font-size:22px; margin:7px 0 5px; color:var(--navy); }
+    .sub { color:var(--muted); margin:0; font-size:14px; }
+    .profile-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px; }
+    .field { min-width:0; }
+    .field label { display:block; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:7px; }
+    .field input { width:100%; border:1px solid var(--line); background:#fbfcff; border-radius:9px; padding:11px 12px; color:var(--ink); outline:none; }
+    .field input:focus { border-color:#7293d3; box-shadow:0 0 0 3px #3157a414; }
+    .section { margin-top:28px; }
+    .section-title { display:flex; justify-content:space-between; align-items:end; gap:14px; margin-bottom:13px; }
+    .section-title h2 { margin:0; }
+    .section-title p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:16px; padding:21px; }
+    .score-summary { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .stat { background:#f4f7fd; border-radius:12px; padding:12px 16px; min-width:130px; }
+    .stat strong { display:block; color:var(--navy); font-size:22px; }
+    .stat span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.07em; font-weight:800; }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; min-width:470px; }
+    th { text-align:left; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.07em; padding:11px 9px; border-bottom:1px solid var(--line); }
+    td { padding:10px 9px; border-bottom:1px solid #edf0f5; }
+    td input { width:100%; min-width:70px; border:1px solid var(--line); border-radius:7px; padding:8px; }
+    .remove { background:#fff1f1; color:var(--danger); border:0; border-radius:7px; padding:7px 10px; cursor:pointer; }
+    .upload-zone { border:1.5px dashed #b7c5df; background:#f8faff; border-radius:13px; padding:24px; text-align:center; }
+    .upload-zone strong { color:var(--navy); display:block; margin-bottom:5px; }
+    .upload-zone p { color:var(--muted); font-size:13px; margin:0 0 14px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+    .photo-card { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:white; }
+    .photo-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#edf1f8; }
+    .photo-info { padding:11px; }
+    .photo-info input { width:100%; border:1px solid var(--line); border-radius:7px; padding:8px; margin-bottom:8px; }
+    .photo-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .photo-meta small { color:var(--muted); }
+    .empty { text-align:center; color:var(--muted); border:1px dashed var(--line); padding:28px 12px; border-radius:12px; font-size:13px; }
+    .footer { color:var(--muted); text-align:center; font-size:12px; padding:22px 10px 0; }
+    .notice { margin-top:14px; padding:11px 13px; border-radius:9px; background:#fff8e8; color:#76551c; font-size:12px; line-height:1.5; }
+    .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#172554; color:white; border-radius:10px; padding:11px 16px; box-shadow:0 8px 25px #0002; opacity:0; pointer-events:none; transition:.2s; z-index:5; font-size:13px; }
+    .toast.show { opacity:1; }
+    @media(max-width:760px) { .profile-grid { grid-template-columns:repeat(2,1fr); } .photo-grid { grid-template-columns:repeat(2,1fr); } .profile-head { flex-direction:column; } .hero { padding-top:26px; } }
+    @media(max-width:480px) { .profile-grid,.photo-grid { grid-template-columns:1fr; } .profile-card,.panel { padding:16px; } .topline { margin-bottom:28px; } }
+    @media print {
+      body { background:white; } .hero { padding:20px; background:#172554 !important; print-color-adjust:exact; }
+      .hero-actions,.edit-only,.remove,.upload-zone,.footer .no-print { display:none !important; }
+      main { margin-top:0; width:100%; } .profile-card,.panel { box-shadow:none; break-inside:avoid; }
+      .photo-grid { grid-template-columns:repeat(3,1fr); } .photo-card { break-inside:avoid; }
+      input { border:0 !important; padding:0 !important; background:transparent !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topline">
+        <div class="brand">Student e-Portfolio</div>
+        <div class="hero-actions">
+          <button class="btn btn-outline" id="backupBtn">Export backup</button>
+          <button class="btn btn-light" id="printBtn">Print portfolio</button>
+        </div>
+      </div>
+      <h1>My Learning<br>Journey.</h1>
+      <p>A collection of my school activities, achievements, and learning progress throughout the academic year.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile-card">
+      <div class="profile-head">
+        <div>
+          <div class="eyebrow">About the student</div>
+          <h2 id="studentHeading">Student Name</h2>
+          <p class="sub" id="studentSub">Grade and Section · School</p>
+        </div>
+        <button class="btn edit-only" style="background:var(--sky);color:var(--blue)" id="saveBtn">Save changes</button>
+      </div>
+      <div class="profile-grid">
+        <div class="field"><label for="studentName">Student name</label><input id="studentName" placeholder="Enter full name"></div>
+        <div class="field"><label for="gradeSection">Grade and section</label><input id="gradeSection" placeholder="e.g. Grade 9 – Einstein"></div>
+        <div class="field"><label for="school">School</label><input id="school" placeholder="Enter school name"></div>
+        <div class="field"><label for="adviser">Class adviser</label><input id="adviser" placeholder="Enter adviser’s name"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div><div class="eyebrow">Academic record</div><h2>Scores & Assessments</h2><p>Record scores from quizzes, projects, performance tasks, and other activities.</p></div>
+        <button class="btn edit-only" style="background:var(--navy);color:white" id="addScoreBtn">+ Add score</button>
+      </div>
+      <div class="panel">
+        <div class="score-summary">
+          <div class="stat"><strong id="scoreCount">0</strong><span>Assessments</span></div>
+          <div class="stat"><strong id="averageScore">—</strong><span>Average percentage</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Subject / Activity</th><th>Score</th><th>Highest possible</th><th>Percentage</th><th class="edit-only">Action</th></tr></thead>
+            <tbody id="scoresBody"></tbody>
+          </table>
+        </div>
+        <div id="noScores" class="empty">No scores added yet. Select “Add score” to enter an assessment.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div><div class="eyebrow">Activity gallery</div><h2>My Activities & Experiences</h2><p>Upload photos of projects, performances, school events, and other learning experiences.</p></div>
+      </div>
+      <div class="panel">
+        <div class="upload-zone edit-only">
+          <strong>＋ Add activity photos</strong>
+          <p>Select one or more images from your device. You can add a caption to each photo.</p>
+          <label class="btn" for="photoInput" style="background:var(--navy);color:white;display:inline-block">Choose photos</label>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden>
+        </div>
+        <div id="photoGrid" class="photo-grid"></div>
+        <div id="noPhotos" class="empty" style="margin-top:15px">Your activity gallery is empty. Upload your first photo to get started.</div>
+        <div class="notice">Your entries and photos are saved in this browser on this device. They are not automatically uploaded to an online database or shared with other users. Use “Export backup” to keep a copy of your portfolio.</div>
+      </div>
+    </section>
+    <div class="footer">Made to celebrate learning, growth, and achievement.</div>
+  </main>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const KEY = "student-eportfolio-v1";
+  const defaultData = { profile:{name:"",grade:"",school:"",adviser:""}, scores:[], photos:[] };
+  let data = loadData();
+
+  function loadData() {
+    try { return {...defaultData, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; }
+    catch { return structuredClone(defaultData); }
+  }
+  function saveData() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      updateHeader(); renderScores(); renderPhotos();
+    } catch (e) { toast("Storage is full. Export a backup or remove some large photos."); }
+  }
+  function toast(message) {
+    const el = document.getElementById("toast"); el.textContent = message; el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2400);
+  }
+  function updateHeader() {
+    const p = data.profile;
+    document.getElementById("studentHeading").textContent = p.name || "Student Name";
+    document.getElementById("studentSub").textContent = [p.grade, p.school].filter(Boolean).join(" · ") || "Grade and Section · School";
+    for (const [id,key] of [["studentName","name"],["gradeSection","grade"],["school","school"],["adviser","adviser"]]) {
+      const el = document.getElementById(id); if (el.value !== p[key]) el.value = p[key] || "";
+    }
+  }
+  function renderScores() {
+    const body = document.getElementById("scoresBody"); body.innerHTML = "";
+    data.scores.forEach((s,i) => {
+      const tr = document.createElement("tr");
+      const percent = Number(s.max) > 0 && s.score !== "" ? (Number(s.score)/Number(s.max)*100) : null;
+      tr.innerHTML = `<td><input aria-label="Subject or activity" data-i="${i}" data-k="name" value="${escapeAttr(s.name)}" placeholder="e.g. Science Quiz"></td>
+        <td><input aria-label="Score" data-i="${i}" data-k="score" type="number" min="0" value="${escapeAttr(s.score)}" placeholder="0"></td>
+        <td><input aria-label="Highest possible score" data-i="${i}" data-k="max" type="number" min="1" value="${escapeAttr(s.max)}" placeholder="100"></td>
+        <td>${percent === null || !Number.isFinite(percent) ? "—" : percent.toFixed(1)+"%"}</td>
+        <td class="edit-only"><button class="remove" data-remove-score="${i}">Remove</button></td>`;
+      body.appendChild(tr);
+    });
+    document.getElementById("noScores").style.display = data.scores.length ? "none" : "block";
+    document.getElementById("scoreCount").textContent = data.scores.length;
+    const valid = data.scores.filter(s => Number(s.max)>0 && s.score!=="" && Number(s.score)>=0);
+    const avg = valid.length ? valid.reduce((a,s)=>a+Number(s.score)/Number(s.max)*100,0)/valid.length : null;
+    document.getElementById("averageScore").textContent = avg===null ? "—" : avg.toFixed(1)+"%";
+  }
+  function renderPhotos() {
+    const grid = document.getElementById("photoGrid"); grid.innerHTML = "";
+    data.photos.forEach((p,i) => {
+      const card = document.createElement("article"); card.className = "photo-card";
+      const img = document.createElement("img"); img.src = p.src; img.alt = p.caption || "Student activity photo";
+      const info = document.createElement("div"); info.className = "photo-info";
+      const input = document.createElement("input"); input.value = p.caption || ""; input.placeholder = "Add a caption…"; input.setAttribute("aria-label","Photo caption");
+      input.addEventListener("change", () => { data.photos[i].caption = input.value; saveData(); });
+      const meta = document.createElement("div"); meta.className = "photo-meta";
+      const small = document.createElement("small"); small.textContent = "Activity photo";
+      const remove = document.createElement("button"); remove.className = "remove edit-only"; remove.textContent = "Remove"; remove.onclick = () => { data.photos.splice(i,1); saveData(); };
+      meta.append(small,remove); info.append(input,meta); card.append(img,info); grid.append(card);
+    });
+    document.getElementById("noPhotos").style.display = data.photos.length ? "none" : "block";
+  }
+  function escapeAttr(v) { return String(v ?? "").replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+  for (const [id,key] of [["studentName","name"],["gradeSection","grade"],["school","school"],["adviser","adviser"]]) {
+    document.getElementById(id).addEventListener("input", e => { data.profile[key] = e.target.value; updateHeader(); });
+  }
+  document.getElementById("saveBtn").onclick = () => { saveData(); toast("Portfolio saved in this browser."); };
+  document.getElementById("addScoreBtn").onclick = () => { data.scores.push({name:"",score:"",max:"100"}); saveData(); };
+  document.getElementById("scoresBody").addEventListener("input", e => {
+    const i = e.target.dataset.i, k = e.target.dataset.k;
+    if (i !== undefined && k) { data.scores[Number(i)][k] = e.target.value; saveData(); }
+  });
+  document.getElementById("scoresBody").addEventListener("click", e => {
+    const i = e.target.dataset.removeScore; if (i !== undefined) { data.scores.splice(Number(i),1); saveData(); }
+  });
+  document.getElementById("photoInput").addEventListener("change", async e => {
+    const files = [...e.target.files];
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) continue;
+      if (file.size > 5*1024*1024) { toast(file.name + " is over 5 MB. Please choose a smaller image."); continue; }
+      const src = await new Promise((resolve,reject) => { const r = new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file); });
+      data.photos.push({src,caption:file.name.replace(/\.[^.]+$/,"")});
+    }
+    saveData(); e.target.value = "";
+  });
+  document.getElementById("printBtn").onclick = () => window.print();
+  document.getElementById("backupBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href=url; a.download="student-eportfolio-backup.json"; a.click(); URL.revokeObjectURL(url);
+    toast("Backup exported.");
+  };
+  updateHeader(); renderScores(); renderPhotos();
+})();
+</script>
+</body>
+</html>
